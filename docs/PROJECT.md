@@ -13,7 +13,7 @@ Cập nhật ngày 06/11/2026. Tài liệu này mô tả code trong repository; 
 | OTP/giới hạn yêu cầu | Redis; OTP 6 chữ số có hạn 5 phút, tối đa 5 lần nhập sai và thời gian chờ gửi lại 60 giây. |
 | Chạy local | `docker-compose.yml`: frontend, backend, PostgreSQL, Redis; `backend/entrypoint.sh` chạy Alembic trước API. |
 | Koyeb (cũ) | `Dockerfile.koyeb` giữ để tương thích; tài khoản mới cần gói trả phí, không phải hướng deploy Free hiện tại. |
-| Deploy Render | `Dockerfile.render`, `render.yaml`: một Web Service, frontend + API chung origin, Neon/Upstash TLS, email qua Brevo HTTPS. Quy trình end to end trong README. |
+| Deploy Render | `Dockerfile.render`, `render.yaml`: một Web Service, frontend + API chung origin, Neon/Upstash TLS, email qua Brevo HTTPS. README liên kết cấu hình triển khai và ứng dụng đang chạy. |
 
 Frontend lưu Bearer token trong `localStorage` và gọi `/api/v1` cùng origin (qua Nginx ở local, trực tiếp FastAPI trong image cloud). Dữ liệu task, event, list và conversation phải được giới hạn theo tài khoản đã xác thực. Không dùng mô tả JWT cookie/CSRF, React/Vite, FullCalendar hay `/api/chat` của bản kế hoạch trước để suy ra hành vi source này. Hướng dẫn deploy hiện tại nằm trong README.
 
